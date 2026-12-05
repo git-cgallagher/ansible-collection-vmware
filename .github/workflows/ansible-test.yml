@@ -139,6 +139,9 @@ jobs:
           persist-credentials: false
       - run: .github/ci/runtime.sh yamllint .
       - run: .github/ci/runtime.sh ansible-lint
+      # release.yml's gate (.github/ci/ci-green.sh), offline: a fake gh, no network or token.
+      - name: Release gate tests
+        run: .github/ci/ci-green-test.sh
 
   # The tarball Galaxy will get: builds, installs, and the plugin docs render.
   build:
